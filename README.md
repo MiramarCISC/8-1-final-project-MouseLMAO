@@ -1,4 +1,4 @@
-**Project Title**: Fantasy Battle RPG
+## **Project Title**: Fantasy Battle RPG
 
 **Project Description**: This project is a text-based fantasy battle rpg game where a player chooses one of four character classes and a boss to face. During combat, players can use a basic attack, skill, recover stamina, or save the game and come back later. The boss will choose to use a basic attack, skill, or recover stamina randomly. The program also keeps track of player statistics, damage history, and a combat log, which can be viewed at the end of the game.
 
