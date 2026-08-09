@@ -1,137 +1,39 @@
-# CISC 192 Final Project Template
+## Project Title: Fantasy Battle RPG
 
-## Overview
+**Project Description**: This project is a text-based fantasy battle rpg game where a player chooses one of four character classes and a boss to face. During combat, players can use a basic attack, skill, recover stamina, or save the game and come back later. The boss will choose to use a basic attack, skill, or recover stamina randomly. The program also keeps track of player statistics, damage history, and a combat log, which can be viewed at the end of the game.
 
-This repository contains a fully working sample project that demonstrates the course skills from Weeks 1–7.
+**How to Compile**: From the main project directory, you can compile the program using "make".
 
-The sample code is provided only as an example. It is **not intended to be submitted unchanged**.
+**How to Run**: After compiling, run it using "./game"
 
-## Important Student Instructions
+**How to Test**: To run all of the unit tests, use "make test"
 
-Before submitting your own final project, delete the sample project code and replace it with your own open-ended project.
+**Course Topics Integrated**: 
+Week 1 - I use variables, integer calculations, strings, input, and output all throughout the project.
+Week 2 - Many if, else, switch, and loops are used throughout the project.
+Week 3 - There are many functions such as "basicAttack()", "skill()", "rest()" etc
+Week 4 - I use an integer array called "damageHistory" to store the amount of damage caused by each player attack.
+Week 5 - Strings are used all throughout the project, and "GameStats" structure is used to keep related game statistics together. There is the "updateStats()" function that updates the structure throughout the game progression.
+Week 6 - Pointers and dynamic memory are used for the player and boss objects. It creates the selected character and boss using "new" and releases the memory using "delete".
+Week 7 - The project uses file inputs and outputs to save and load the games.
 
-The sample code demonstrates patterns you may reuse:
+**Unit Tests by Topic**:
+Week 1 - "testCalculateDamageTotal()" tests the "calculateDamageTotal()" function.
+Week 2 - "testValidMove()" tests the "isValidMove()" function.
+Week 3 - "testCharacterAttackFunction()" creates a Warrior and tests the "basicAttack()" function.
+Week 4 - "testDamageArray()" creates an array of damage values and tests the "searchDamage()" and "sortDamage()" functions.
+Week 5 - "testGameStats()" creates a "GameStats" structure and tests "updateStats()" with the attack and skill functions.
+Week 6 - "testCombatLog()" creates a linked list and tests "addCombatLog()" function.
+Week 7 - "testSaveAndLoadGame()" tests the saving and loading of the game files.
 
-- Classes named as nouns from the project
-- Header/source separation
-- Unit tests
-- Arrays, searching, and sorting
-- Strings and structures/classes
-- A simple linked task list
-- A file-based inventory report
-- Test resource files stored in `tests/resources/`
+**Known Limitations**: 
+This whole game is a text-based game because I don't know how to make proper graphic UI for C++ yet. 
+The array has a limit of 100 player attacks.
+There can only be one save file for the game at a time.
+Statistics and history are not saved, they restart every time the game is loaded.
 
-Do not submit the unchanged sample project as your final project.
+I had trouble getting the tests to work from main so I had to create game_utils to easily make the tests.
+I knew how inheritance and polymorphism worked but didn't really know how to code them in C++ so I had a bit of external help there.
+Another issue I had which I didn't fully fix was that if there was an invalid input, the code would say invalid input and save that into the history and save file, but the code would infinitely run, and I didn't know how to fix it without messing up the other parts. However, the game works totally fine if the inputs aren't invalid.
 
-## Correct Course Topics
-
-Your final project is worth **7 points total**.
-
-Each topic is worth **1 point**:
-
-- **0.5 points** for integrating the topic into reachable project code
-- **0.5 points** for at least one unit test for that topic
-
-The seven required topics are:
-
-1. Week 1 Program Basics
-2. Week 2 Decisions and Loops
-3. Week 3 Functions and Program Design
-4. Week 4 Arrays, Searching, and Sorting
-5. Week 5 Strings and Structures
-6. Week 6 Pointers, Dynamic Memory, and Linked Lists
-7. Week 7 File I/O and Integration
-
-## Unreachable Code Rule
-
-Separate unreachable code is not acceptable.
-
-A topic only earns credit if it is part of your working project and can be reached through normal program execution, another project function/method, or an automated unit test.
-
-## Build and Run
-
-```bash
-make
-./main
-```
-
-## Run Tests
-
-```bash
-make test
-```
-
-## Clean Build Files
-
-```bash
-make clean
-```
-
-## Object-Oriented Sample Design
-
-This sample uses noun-based classes from the sample project:
-
-| Class | Purpose |
-|---|---|
-| `ScoreList` | Demonstrates arrays, searching, sorting, and arithmetic |
-| `Student` | Demonstrates strings and custom record/class design |
-| `Task` | Demonstrates a task record |
-| `TaskNode` | Demonstrates linked list nodes |
-| `TaskList` | Demonstrates a simple linked task list |
-| `InventoryItem` | Demonstrates inventory records |
-| `InventoryReport` | Demonstrates file-based inventory reporting |
-
-## Sample Code Is Example Only
-
-The sample code in this repository should be deleted or replaced before final submission.
-
-Students may keep the project structure, Makefile, GitHub Actions workflow, and testing pattern, but the submitted project should reflect the student's own project idea.
-
-## Required README Update
-
-Before submitting your final project, update this README.md so it describes your own project.
-
-```text
-## Course Topics Integrated and Tested
-
-1. Week 1 Program Basics
-   - Code location:
-   - Test location:
-
-2. Week 2 Decisions and Loops
-   - Code location:
-   - Test location:
-
-3. Week 3 Functions and Program Design
-   - Code location:
-   - Test location:
-
-4. Week 4 Arrays, Searching, and Sorting
-   - Code location:
-   - Test location:
-
-5. Week 5 Strings and Structures
-   - Code location:
-   - Test location:
-
-6. Week 6 Pointers, Dynamic Memory, and Linked Lists
-   - Code location:
-   - Test location:
-
-7. Week 7 File I/O and Integration
-   - Code location:
-   - Test location:
-```
-
-## Final Submission Checklist
-
-- [ ] My project compiles with `make`.
-- [ ] My project runs with `./main`.
-- [ ] My tests run with `make test`.
-- [ ] I deleted or replaced the sample project code.
-- [ ] My project uses class names that are nouns from my own project.
-- [ ] My project integrates all 7 course topics in reachable code.
-- [ ] My project includes at least one unit test per course topic.
-- [ ] My README explains where each topic appears.
-- [ ] My README explains which test verifies each topic.
-- [ ] My code is committed and pushed to GitHub Classroom.
+I feel this project is pretty advanced compared to the examples, but this is the type of things I want to work on in the future so I decided to challenge myself.

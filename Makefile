@@ -1,27 +1,33 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic -Iinclude
 
-APP_TARGET = main
-TEST_TARGET = test_project
+PROGRAM = game
+TEST_PROGRAM = test_game
 
-APP_SOURCES = src/main.cpp src/project.cpp
-TEST_SOURCES = tests/test_project.cpp src/project.cpp
 
-.PHONY: all test clean run
+all:
+	$(CXX) $(CXXFLAGS) \
+	src/main.cpp \
+	src/Character.cpp \
+	src/Boss.cpp \
+	src/game_utils.cpp \
+	-o $(PROGRAM)
 
-all: $(APP_TARGET)
 
-$(APP_TARGET): $(APP_SOURCES)
-	$(CXX) $(CXXFLAGS) $(APP_SOURCES) -o $(APP_TARGET)
+run: all
+	./$(PROGRAM)
 
-$(TEST_TARGET): $(TEST_SOURCES)
-	$(CXX) $(CXXFLAGS) $(TEST_SOURCES) -o $(TEST_TARGET)
 
-test: $(TEST_TARGET)
-	./$(TEST_TARGET)
+test:
+	$(CXX) $(CXXFLAGS) \
+	tests/test_game.cpp \
+	src/Character.cpp \
+	src/Boss.cpp \
+	src/game_utils.cpp \
+	-o $(TEST_PROGRAM)
 
-run: $(APP_TARGET)
-	./$(APP_TARGET)
+	./$(TEST_PROGRAM)
+
 
 clean:
-	rm -f $(APP_TARGET) $(TEST_TARGET) inventory_report.txt tests/resources/test_inventory_input.txt tests/resources/test_inventory_report_output.txt
+	rm -f $(PROGRAM) $(TEST_PROGRAM)
